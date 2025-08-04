@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/parts/common :: html_head()}"></head>
+<body>
+    <header th:replace="~{admin/parts/common :: header()}"></header>
+
+    <div class="container">
+        <h1 class="my-4 h3">[[${heading}]]</h1>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <form class="form" action="" method="post" th:object="${student}">
+                    <div class="mb-3">
+                        <label>ログインID：<input type="text" th:field="*{loginId}"></label>
+                        <div class="error-message mt-2" th:errors="*{loginId}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label>パスワード：<input type="password" th:field="*{loginPass}"></label>
+                        <div class="error-message mt-2" th:errors="*{loginPass}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label>氏名：<input type="text" th:field="*{name}"></label>
+                        <div class="error-message mt-2" th:errors="*{name}"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label>生年月日：<input type="date" th:field="*{birthday}"></label>
+                        <div class="error-message mt-2" th:errors="*{birthday}"></div>
+                    </div>
+
+                    <!-- <div class="mb-3" id="titleSection" style="display: none;">
+                        <label>タイトル（趣味）：<input type="text" th:field="*{title}" /></label>
+                        <div class="error-message mt-2" th:errors="*{title}"></div>
+                    </div>
+
+                    <div class="mb-3" id="detailSection" style="display: none;">
+                        <label>詳細（読書、映画鑑賞）：<input type="text" th:field="*{detail}" /></label>
+                        <div class="error-message mt-2" th:errors="*{detail}"></div>
+                    </div> -->
+                    <div class="mb-3" id="titleSection1" style="display: none;">
+                        <label>タイトル1（趣味）：<input type="text" th:field="*{title1}" /></label>
+                        <div class="error-message mt-2" th:errors="*{title1}"></div>
+                    </div>
+
+                    <div class="mb-3" id="detailSection1" style="display: none;">
+                        <label>詳細1（読書、映画鑑賞）：<input type="text" th:field="*{detail1}" /></label>
+                        <div class="error-message mt-2" th:errors="*{detail1}"></div>
+                    </div>
+                    <div class="mb-3" id="titleSection2" style="display: none;">
+                        <label>タイトル2（趣味）：<input type="text" th:field="*{title2}" /></label>
+                        <div class="error-message mt-2" th:errors="*{title2}"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="detailSection2" style="display: none;">
+                        <label>詳細2（読書、映画鑑賞）：<input type="text" th:field="*{detail2}" /></label>
+                        <div class="error-message mt-2" th:errors="*{detail2}"></div>
+                    </div>
+
+                    <div class="mb-3" id="titleSection3" style="display: none;">
+                        <label>タイトル3（趣味）：<input type="text" th:field="*{title3}" /></label>
+                        <div class="error-message mt-2" th:errors="*{title3}"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="detailSection3" style="display: none;">
+                        <label>詳細3（読書、映画鑑賞）：<input type="text" th:field="*{detail3}" /></label>
+                        <div class="error-message mt-2" th:errors="*{detail3}"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="titleSection4" style="display: none;">
+                        <label>タイトル4（趣味）：<input type="text" th:field="*{title4}" /></label>
+                        <div class="error-message mt-2" th:errors="*{title4}"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="detailSection4" style="display: none;">
+                        <label>詳細4（読書、映画鑑賞）：<input type="text" th:field="*{detail4}" /></label>
+                        <div class="error-message mt-2" th:errors="*{detail4}"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="titleSection5" style="display: none;">
+                        <label>タイトル5（趣味）：<input type="text" th:field="*{title5}" /></label>
+                        <div class="error-message mt-2" th:errors="*{title5}"></div>
+                    </div>
+                    
+                    <div class="mb-3" id="detailSection5" style="display: none;">
+                        <label>詳細5（読書、映画鑑賞）：<input type="text" th:field="*{detail5}" /></label>
+                        <div class="error-message mt-2" th:errors="*{detail5}"></div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="toggleFields()">項目追加</button>
+
+                    <!-- 各セクションを追加 -->
+                    <script th:inline="javascript">
+                        var maxSections = 5;
+                        var currentSection = 0;
+
+                        function toggleFields() {
+                            if (currentSection < maxSections) {
+                                currentSection++;
+
+                                var titleSection = document.getElementById("titleSection" + currentSection);
+                                var detailSection = document.getElementById("detailSection" + currentSection);
+
+                                titleSection.style.display = 'block';
+                                detailSection.style.display = 'block';
+                            }
+                        }
+                    </script>
+
+                    <input class="btn btn-primary" type="submit" value="保存する">
+                    <a th:href="@{/admin/student/list(page=${session.page})}" class="btn btn-secondary">キャンセル</a>
+                </form>
+            </div><!-- /.col- -->
+        </div><!-- /.row -->
+    </div><!-- /.container -->
+
+    <th:block th:replace="~{admin/parts/common :: javascripts()}"></th:block>
+</body>
+</html>

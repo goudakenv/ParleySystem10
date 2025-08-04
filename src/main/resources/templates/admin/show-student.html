@@ -1,0 +1,102 @@
+<!-- admin/show-student.html -->
+
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/parts/common :: html_head()}"></head>
+<body>
+  <header th:replace="~{admin/parts/common :: header()}"></header>
+  
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h2>生徒の詳細情報</h2>
+        <table class="table table-bordered">
+          <tbody>
+            <tr>
+              <th>名前</th>
+              <td th:text="${student.name}">名前</td>
+            </tr>
+            <!-- <tr>
+              <th>学生ID</th>
+              <td th:text="${student.id}">学生ID</td>
+            </tr> -->
+            <tr>
+              <th>ログインID</th>
+              <td th:text="${student.loginId}">ログインID</td>
+            </tr>
+            <!-- <tr>
+              <th>ログインPASS</th>
+              <td th:text="${student.loginPass}">ログインPASS</td>
+            </tr> -->
+            <tr>
+              <th>誕生日</th>
+              <td th:text="${#temporals.format(student.birthday, 'yyyy年MM月dd日')}">誕生日</td>
+            </tr>
+            <!-- <tr>
+              <td th:text="${student.title}">タイトル</td>
+              <td th:text="${student.detail}">詳細</td>
+          </tr> -->
+          <tbody>
+            <tr th:if="${not #strings.isEmpty(student.title1) or not #strings.isEmpty(student.detail1)}">
+                <td th:text="${student.title1}" th:if="${not #strings.isEmpty(student.title1)}">タイトル1</td>
+                <td th:text="${student.detail1}" th:if="${not #strings.isEmpty(student.detail1)}">詳細1</td>
+            </tr>
+        
+            <tr th:if="${not #strings.isEmpty(student.title2) or not #strings.isEmpty(student.detail2)}">
+                <td th:text="${student.title2}" th:if="${not #strings.isEmpty(student.title2)}">タイトル2</td>
+                <td th:text="${student.detail2}" th:if="${not #strings.isEmpty(student.detail2)}">詳細2</td>
+            </tr>
+        
+            <tr th:if="${not #strings.isEmpty(student.title3) or not #strings.isEmpty(student.detail3)}">
+                <td th:text="${student.title3}" th:if="${not #strings.isEmpty(student.title3)}">タイトル3</td>
+                <td th:text="${student.detail3}" th:if="${not #strings.isEmpty(student.detail3)}">詳細3</td>
+            </tr>
+        
+            <tr th:if="${not #strings.isEmpty(student.title4) or not #strings.isEmpty(student.detail4)}">
+                <td th:text="${student.title4}" th:if="${not #strings.isEmpty(student.title4)}">タイトル4</td>
+                <td th:text="${student.detail4}" th:if="${not #strings.isEmpty(student.detail4)}">詳細4</td>
+            </tr>
+        
+            <tr th:if="${not #strings.isEmpty(student.title5) or not #strings.isEmpty(student.detail5)}">
+                <td th:text="${student.title5}" th:if="${not #strings.isEmpty(student.title5)}">タイトル5</td>
+                <td th:text="${student.detail5}" th:if="${not #strings.isEmpty(student.detail5)}">詳細5</td>
+            </tr>
+        </tbody>
+        
+          
+            <!-- <tr> -->
+              <!-- <th>詳細</th> -->
+              <!-- <td th:text="${student.detail}">詳細</td> -->
+            <!-- </tr> -->
+          </tbody>
+        </table>
+  
+        <h3>最新の貸し出し履歴</h3>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>貸出日</th>
+              <th>返却日</th>
+              <!-- 他のカラムを追加 -->
+            </tr>
+          </thead>
+          <tbody th:each="record : ${recordList}">
+            <tr>
+              <td th:text="${#temporals.format(record.borrowDate, 'yyyy年MM月dd日')}">貸出日</td>
+              <td th:text="${#temporals.format(record.returnDate, 'yyyy年MM月dd日')}">返却日</td>
+              <!-- 他のカラムを追加 -->
+            </tr>
+          </tbody>
+        </table>
+        
+        <p>
+          <a th:href="@{/admin/student/list(page=${session.page})}" class="btn btn-primary">メンバーリストに戻る</a>
+        </p>
+        
+      </div><!-- /.col- -->
+    </div><!-- /.row -->
+  </div><!-- /.container -->
+  
+  <th:block th:replace="~{admin/parts/common :: javascripts()}"></th:block>
+</body>
+</html>
